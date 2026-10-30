@@ -6,6 +6,7 @@
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro build",
+    "build:preview": "node scripts/build-preview.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },
