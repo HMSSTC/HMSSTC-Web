@@ -68,7 +68,13 @@ for (const htmlPath of await listHtmlFiles(outputDirectory)) {
 const homepagePath = path.join(outputDirectory, 'index.html');
 const homeV1Directory = path.join(outputDirectory, 'home', 'v1');
 await mkdir(homeV1Directory, { recursive: true });
-await writeFile(path.join(homeV1Directory, 'index.html'), await readFile(homepagePath, 'utf8'), 'utf8');
+const homeV1Path = path.join(homeV1Directory, 'index.html');
+try {
+  await readFile(homeV1Path, 'utf8');
+} catch {
+  // Until a designed v1 route exists, keep the current homepage as a baseline.
+  await writeFile(homeV1Path, await readFile(homepagePath, 'utf8'), 'utf8');
+}
 
 const selectorPage = `<!doctype html>
 <html lang="zh-Hant">
@@ -92,7 +98,7 @@ const selectorPage = `<!doctype html>
   <h1>&#x7DB2;&#x7AD9;&#x6539;&#x7248;&#x63D0;&#x6848;</h1>
   <p>&#x8ACB;&#x9078;&#x64C7;&#x8981;&#x6AA2;&#x8996;&#x7684;&#x9801;&#x9762;&#x8207;&#x7248;&#x672C;&#x3002;&#x6BCF;&#x500B;&#x7248;&#x672C;&#x7DB2;&#x5740;&#x90FD;&#x6703;&#x4FDD;&#x7559;&#xFF0C;&#x65B9;&#x4FBF;&#x4E3B;&#x4EFB;&#x8207;&#x8FA6;&#x516C;&#x5BA4;&#x540C;&#x4EC1;&#x6BD4;&#x8F03;&#x3002;</p>
   <section class="grid">
-    <a class="card" href="/draft/home/v1/"><span class="tag">v1</span><h2>&#x9996;&#x9801;&#x63D0;&#x6848;</h2><p>&#x76EE;&#x524D;&#x7DB2;&#x7AD9;&#x9996;&#x9801;&#x7684;&#x57FA;&#x6E96;&#x7248;&#x672C;&#x3002;</p><span class="path">/draft/home/v1/</span></a>
+    <a class="card" href="/draft/home/v1/"><span class="tag">v1</span><h2>&#x9996;&#x9801;&#x63D0;&#x6848;</h2><p>&#x4F9D;&#x64DA;&#x6703;&#x8B70;&#x65B9;&#x5411;&#x8A2D;&#x8A08;&#x7684;&#x4F01;&#x696D;&#x5F62;&#x8C61;&#x9996;&#x9801;&#xFF0C;&#x6574;&#x5408;&#x4E09;&#x9805;&#x6838;&#x5FC3;&#x80FD;&#x529B;&#x3002;</p><span class="path">/draft/home/v1/</span></a>
   </section>
   <footer>&#x6B64;&#x5340;&#x70BA;&#x8349;&#x7A3F;&#xFF0C;&#x4E0D;&#x5F71;&#x97FF;&#x6B63;&#x5F0F;&#x7DB2;&#x7AD9;&#x3002;</footer>
 </main></body>

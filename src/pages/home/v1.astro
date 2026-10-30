@@ -1,0 +1,279 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import heroImage from '../../assets/images/banner.webp';
+import satelliteDesignImage from '../../content/images/news/science-monthly-gemini-pollux-cover.jpg';
+import payloadImage from '../../content/images/missions/formosat-2-isual.jpg';
+import dataImage from '../../content/images/news/nasa-imap-heliosphere.png';
+
+const capabilities = [
+  { number: '01', label: '衛星設計與製作', labelEn: 'Satellite Engineering', anchor: 'satellite-engineering' },
+  { number: '02', label: '科學酬載', labelEn: 'Scientific Payloads', anchor: 'scientific-payloads' },
+  { number: '03', label: '太空資料分析', labelEn: 'Space Data Analysis', anchor: 'space-data' },
+];
+---
+
+<BaseLayout
+  transparentHeader={true}
+  title="首頁提案 v1｜夏漢民太空科技中心"
+  titleEn="Homepage Proposal v1 | HMSSTC"
+  description="夏漢民太空科技中心整合衛星設計、科學酬載與太空資料分析，串聯國立成功大學跨域太空研究能量。"
+>
+  <div class="proposal-v1">
+    <section class="hero" id="top">
+      <Image src={heroImage} alt="從太空俯瞰地球" class="hero-image" loading="eager" fetchpriority="high" />
+      <div class="hero-shade"></div>
+      <div class="orbit orbit-one"></div>
+      <div class="orbit orbit-two"></div>
+
+      <div class="hero-content page-shell">
+        <p class="eyebrow reveal">
+          <span data-lang-content="zh-TW">HAN-MING HSIA 太空科技中心</span>
+          <span data-lang-content="en" style="display:none">HAN-MING HSIA Space Science and Technology Center</span>
+        </p>
+        <h1 class="reveal reveal-delay-1">
+          <span data-lang-content="zh-TW">從構想到軌道，<br />整合成大的太空能量</span>
+          <span data-lang-content="en" style="display:none">From concept to orbit,<br />connecting NCKU's space capabilities</span>
+        </h1>
+        <p class="hero-lede reveal reveal-delay-2">
+          <span data-lang-content="zh-TW">我們串聯跨領域研究與工程團隊，讓衛星設計、科學酬載與資料分析，成為一條完整的太空任務路徑。</span>
+          <span data-lang-content="en" style="display:none">We connect cross-disciplinary research and engineering teams, bringing satellite engineering, scientific payloads and data analysis into one complete mission pathway.</span>
+        </p>
+        <div class="hero-actions reveal reveal-delay-3">
+          <a class="primary-action" href="#capabilities">
+            <span data-lang-content="zh-TW">探索核心能力</span>
+            <span data-lang-content="en" style="display:none">Explore our capabilities</span>
+            <span aria-hidden="true">↓</span>
+          </a>
+          <a class="text-action" href="/contact">
+            <span data-lang-content="zh-TW">洽談合作</span>
+            <span data-lang-content="en" style="display:none">Start a collaboration</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+
+      <nav class="capability-index page-shell" aria-label="核心能力">
+        {capabilities.map((item) => (
+          <a href={`#${item.anchor}`}>
+            <span class="index-number">{item.number}</span>
+            <span><strong>{item.label}</strong><small>{item.labelEn}</small></span>
+          </a>
+        ))}
+      </nav>
+    </section>
+
+    <section class="narrative-intro page-shell" id="capabilities">
+      <p class="section-kicker reveal-on-scroll">WHAT WE DO</p>
+      <div class="intro-grid reveal-on-scroll">
+        <h2>
+          <span data-lang-content="zh-TW">不是單一任務，<br />而是完整的太空能力鏈</span>
+          <span data-lang-content="en" style="display:none">Not one isolated mission,<br />but a connected space capability chain</span>
+        </h2>
+        <p>
+          <span data-lang-content="zh-TW">中心作為跨領域整合平台，將成功大學不同專業帶進同一個任務框架。從硬體與系統、可上軌道的科學工具，到回傳資料的研究應用，合作夥伴能快速找到合適的切入點。</span>
+          <span data-lang-content="en" style="display:none">As a cross-disciplinary integration platform, the Center brings NCKU expertise into one mission framework—from hardware and systems to orbit-ready scientific instruments and the analysis of returned data.</span>
+        </p>
+      </div>
+    </section>
+
+    <div class="capability-flow">
+      <section class="capability-section page-shell" id="satellite-engineering">
+        <div class="capability-visual reveal-on-scroll">
+          <Image src={satelliteDesignImage} alt="雙子星立方衛星與部署設備" class="capability-image" loading="lazy" />
+          <span class="image-caption">GEMINI–POLLUX / CUBESAT</span>
+        </div>
+        <div class="capability-copy reveal-on-scroll">
+          <span class="capability-number">01</span>
+          <p class="section-kicker">SATELLITE ENGINEERING</p>
+          <h2>
+            <span data-lang-content="zh-TW">衛星設計與製作</span>
+            <span data-lang-content="en" style="display:none">Satellite Engineering</span>
+          </h2>
+          <p class="lead">
+            <span data-lang-content="zh-TW">把任務需求轉化為能夠升空、在軌運作的衛星系統。</span>
+            <span data-lang-content="en" style="display:none">Turning mission requirements into satellite systems ready for launch and operation in orbit.</span>
+          </p>
+          <p>
+            <span data-lang-content="zh-TW">從概念設計、零件整合與組裝，到地面測試、通聯及任務準備，中心匯聚校內工程能量，推進衛星從零到發射的完整歷程。</span>
+            <span data-lang-content="en" style="display:none">From concept design, component integration and assembly to ground testing, communications and mission preparation, the Center connects engineering expertise across NCKU.</span>
+          </p>
+          <a class="section-link" href="/missions">
+            <span data-lang-content="zh-TW">查看相關任務</span><span data-lang-content="en" style="display:none">View related missions</span><span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="capability-section reverse page-shell" id="scientific-payloads">
+        <div class="capability-visual reveal-on-scroll">
+          <Image src={payloadImage} alt="搭載科學酬載的福爾摩沙衛星二號" class="capability-image" loading="lazy" />
+          <span class="image-caption">FORMOSAT-2 / ISUAL</span>
+        </div>
+        <div class="capability-copy reveal-on-scroll">
+          <span class="capability-number">02</span>
+          <p class="section-kicker">SCIENTIFIC PAYLOADS</p>
+          <h2>
+            <span data-lang-content="zh-TW">科學酬載</span>
+            <span data-lang-content="en" style="display:none">Scientific Payloads</span>
+          </h2>
+          <p class="lead">
+            <span data-lang-content="zh-TW">把科學問題，轉譯成真正能被送上太空的觀測工具。</span>
+            <span data-lang-content="en" style="display:none">Translating scientific questions into instruments that can operate in space.</span>
+          </p>
+          <p>
+            <span data-lang-content="zh-TW">我們整合研究需求、量測方法、儀器規格與衛星平台條件，協助團隊打造執行特定觀測任務的科學酬載，讓研究離開實驗室、進入軌道。</span>
+            <span data-lang-content="en" style="display:none">We integrate research needs, measurement methods, instrument specifications and spacecraft constraints to help teams build payloads for specific observations.</span>
+          </p>
+          <a class="section-link" href="/missions/formosat-2-isual">
+            <span data-lang-content="zh-TW">認識酬載任務</span><span data-lang-content="en" style="display:none">Explore a payload mission</span><span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="capability-section page-shell" id="space-data">
+        <div class="capability-visual reveal-on-scroll">
+          <Image src={dataImage} alt="太陽圈與太空環境資料視覺化" class="capability-image" loading="lazy" />
+          <span class="image-caption">SPACE ENVIRONMENT / DATA</span>
+        </div>
+        <div class="capability-copy reveal-on-scroll">
+          <span class="capability-number">03</span>
+          <p class="section-kicker">SPACE DATA ANALYSIS</p>
+          <h2>
+            <span data-lang-content="zh-TW">太空資料分析</span>
+            <span data-lang-content="en" style="display:none">Space Data Analysis</span>
+          </h2>
+          <p class="lead">
+            <span data-lang-content="zh-TW">讓衛星回傳的訊號，成為理解地球與太空環境的科學證據。</span>
+            <span data-lang-content="en" style="display:none">Turning signals returned from orbit into evidence for understanding Earth and the space environment.</span>
+          </p>
+          <p>
+            <span data-lang-content="zh-TW">中心結合資料處理、物理模型與跨領域研究，從大量觀測資料中辨識變化與關聯，支援太空天氣、環境監測及災害研究等科學議題。</span>
+            <span data-lang-content="en" style="display:none">The Center combines data processing, physical models and interdisciplinary research to identify patterns that support studies of space weather, environmental monitoring and hazards.</span>
+          </p>
+          <a class="section-link" href="/missions">
+            <span data-lang-content="zh-TW">探索資料任務</span><span data-lang-content="en" style="display:none">Explore data missions</span><span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <section class="integration page-shell reveal-on-scroll">
+      <p class="section-kicker">ONE CENTER, CONNECTED EXPERTISE</p>
+      <div class="integration-grid">
+        <h2>
+          <span data-lang-content="zh-TW">一個合作入口，<br />串起成大的跨域資源</span>
+          <span data-lang-content="en" style="display:none">One point of contact,<br />connecting expertise across NCKU</span>
+        </h2>
+        <div>
+          <p>
+            <span data-lang-content="zh-TW">太空任務很少只需要一種專業。中心的角色，是辨識需求、媒合團隊並整合資源，讓航太、電機、資訊、地球科學及其他領域能在同一個任務中協作。</span>
+            <span data-lang-content="en" style="display:none">Space missions rarely depend on a single discipline. The Center identifies needs, connects teams and integrates resources so multiple fields can work within one mission.</span>
+          </p>
+          <a class="primary-action" href="/contact">
+            <span data-lang-content="zh-TW">提出合作需求</span><span data-lang-content="en" style="display:none">Discuss a collaboration</span><span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  :global(body) { background: #050b14; }
+  .proposal-v1 { --ink:#f4f8ff; --muted:#9aabc2; --line:rgba(150,185,225,.18); --blue:#69a9ff; background:#050b14; color:var(--ink); overflow:hidden; }
+  .page-shell { width:min(1240px, calc(100% - 40px)); margin-inline:auto; }
+  .hero { min-height:100svh; position:relative; display:flex; align-items:center; padding:150px 0 190px; isolation:isolate; background:#050b14; }
+  .hero-image { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center; z-index:-4; }
+  .hero-shade { position:absolute; inset:0; z-index:-3; background:linear-gradient(90deg,rgba(2,8,17,.97) 0%,rgba(2,8,17,.72) 43%,rgba(2,8,17,.18) 75%),linear-gradient(0deg,#050b14 0%,transparent 28%,rgba(2,7,15,.2) 100%); }
+  .orbit { position:absolute; border:1px solid rgba(126,175,235,.18); border-radius:50%; z-index:-2; pointer-events:none; }
+  .orbit-one { width:720px; height:720px; right:-300px; top:5%; }
+  .orbit-two { width:980px; height:480px; right:-360px; top:24%; transform:rotate(-18deg); }
+  .hero-content { position:relative; z-index:1; }
+  .eyebrow,.section-kicker { color:var(--blue); font:600 .76rem/1.4 'Exo',sans-serif; letter-spacing:.22em; text-transform:uppercase; }
+  .hero h1 { max-width:950px; margin:24px 0 26px; font-size:clamp(2.8rem,7vw,6.7rem); line-height:1.04; letter-spacing:-.045em; font-weight:700; text-wrap:balance; }
+  .hero-lede { max-width:670px; color:#c5d0df; font-size:clamp(1rem,1.7vw,1.28rem); line-height:1.9; }
+  .hero-actions { display:flex; align-items:center; gap:28px; margin-top:42px; }
+  .primary-action,.text-action,.section-link { display:inline-flex; align-items:center; gap:14px; text-decoration:none; font-weight:600; }
+  .primary-action { padding:15px 20px; background:#eaf3ff; color:#07111f; border:1px solid #eaf3ff; }
+  .primary-action:hover { background:var(--blue); border-color:var(--blue); }
+  .text-action,.section-link { color:#dce9fb; border-bottom:1px solid rgba(220,233,251,.35); padding-bottom:6px; }
+  .text-action:hover,.section-link:hover { color:var(--blue); border-color:var(--blue); }
+  .capability-index { position:absolute; left:50%; bottom:34px; transform:translateX(-50%); display:grid; grid-template-columns:repeat(3,1fr); border-top:1px solid var(--line); }
+  .capability-index a { display:grid; grid-template-columns:auto 1fr; gap:16px; padding:22px 24px 0 0; color:#d9e5f5; text-decoration:none; border-right:1px solid var(--line); }
+  .capability-index a:last-child { border-right:0; padding-left:24px; }
+  .capability-index a:nth-child(2) { padding-left:24px; }
+  .capability-index strong,.capability-index small { display:block; }
+  .capability-index strong { font-size:.9rem; }
+  .capability-index small { margin-top:3px; color:#75879e; font:.68rem 'Exo',sans-serif; letter-spacing:.08em; text-transform:uppercase; }
+  .index-number { color:var(--blue); font:500 .72rem 'Orbitron',sans-serif; }
+  .narrative-intro { padding:150px 0 130px; border-bottom:1px solid var(--line); }
+  .intro-grid,.integration-grid { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr); gap:clamp(50px,8vw,130px); align-items:end; margin-top:26px; }
+  .intro-grid h2,.integration h2 { margin:0; font-size:clamp(2.2rem,5vw,4.8rem); line-height:1.08; letter-spacing:-.035em; font-weight:650; }
+  .intro-grid p,.integration-grid p { color:var(--muted); font-size:1.08rem; line-height:2; margin:0; }
+  .capability-flow { position:relative; }
+  .capability-flow::before { content:''; position:absolute; left:50%; top:0; bottom:0; width:1px; background:linear-gradient(transparent,var(--line) 8%,var(--line) 92%,transparent); }
+  .capability-section { min-height:88vh; display:grid; grid-template-columns:1.08fr .92fr; gap:clamp(50px,8vw,120px); align-items:center; padding-block:130px; }
+  .capability-section.reverse .capability-visual { order:2; }
+  .capability-section.reverse .capability-copy { order:1; padding-left:0; padding-right:5%; }
+  .capability-visual { position:relative; aspect-ratio:1.2/1; overflow:hidden; background:#0b1522; }
+  .capability-visual::after { content:''; position:absolute; inset:0; border:1px solid rgba(255,255,255,.1); box-shadow:inset 0 0 80px rgba(2,8,17,.42); pointer-events:none; }
+  .capability-image { width:100%; height:100%; object-fit:cover; transition:transform 1.2s cubic-bezier(.2,.7,.2,1); }
+  .capability-section:hover .capability-image { transform:scale(1.025); }
+  .image-caption { position:absolute; left:18px; bottom:16px; z-index:2; padding:7px 9px; color:#dbe9fa; background:rgba(3,9,18,.72); backdrop-filter:blur(8px); font:500 .66rem 'Exo',sans-serif; letter-spacing:.15em; }
+  .capability-copy { position:relative; padding-left:5%; }
+  .capability-number { display:block; color:rgba(105,169,255,.18); font:600 clamp(4.8rem,10vw,9rem)/.8 'Orbitron',sans-serif; margin-bottom:26px; }
+  .capability-copy h2 { margin:16px 0 22px; font-size:clamp(2.35rem,4.8vw,4.7rem); line-height:1.04; letter-spacing:-.04em; }
+  .capability-copy .lead { color:#dce6f4; font-size:clamp(1.16rem,2vw,1.45rem); line-height:1.65; }
+  .capability-copy > p:not(.section-kicker):not(.lead) { color:var(--muted); line-height:1.9; margin-top:20px; }
+  .section-link { margin-top:32px; }
+  .integration { margin-top:40px; margin-bottom:120px; padding:clamp(52px,8vw,100px); border:1px solid rgba(105,169,255,.25); background:radial-gradient(circle at 85% 20%,rgba(40,99,165,.24),transparent 42%),#081322; }
+  .integration-grid { align-items:center; }
+  .integration-grid .primary-action { margin-top:30px; }
+  .reveal { animation:enter .9s both; }
+  .reveal-delay-1 { animation-delay:.12s; }.reveal-delay-2 { animation-delay:.24s; }.reveal-delay-3 { animation-delay:.36s; }
+  .reveal-on-scroll { opacity:0; transform:translateY(34px); transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1); }
+  .reveal-on-scroll.is-visible { opacity:1; transform:none; }
+  @keyframes enter { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:none} }
+  @media (max-width:900px) {
+    .hero { padding-bottom:250px; }
+    .capability-index { grid-template-columns:1fr; bottom:24px; }
+    .capability-index a,.capability-index a:nth-child(2),.capability-index a:last-child { padding:10px 0; border-right:0; border-bottom:1px solid var(--line); }
+    .capability-index a:last-child { border-bottom:0; }
+    .intro-grid,.integration-grid,.capability-section { grid-template-columns:1fr; }
+    .capability-flow::before { display:none; }
+    .capability-section { min-height:auto; gap:46px; padding-block:90px; }
+    .capability-section.reverse .capability-visual,.capability-section.reverse .capability-copy { order:initial; padding:0; }
+    .capability-copy { padding:0; }
+    .capability-number { margin-bottom:20px; }
+  }
+  @media (max-width:600px) {
+    .page-shell { width:min(100% - 28px,1240px); }
+    .hero { align-items:flex-start; padding-top:145px; }
+    .hero-shade { background:linear-gradient(90deg,rgba(2,8,17,.94),rgba(2,8,17,.58)),linear-gradient(0deg,#050b14,transparent 42%); }
+    .hero-actions { align-items:flex-start; flex-direction:column; gap:20px; }
+    .narrative-intro { padding:100px 0 80px; }
+    .capability-visual { aspect-ratio:1/1; }
+    .integration { width:calc(100% - 28px); padding:36px 24px; margin-bottom:80px; }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    .reveal,.reveal-on-scroll { animation:none; transition:none; opacity:1; transform:none; }
+    .capability-image { transition:none; }
+  }
+</style>
+
+<script>
+  const revealElements = document.querySelectorAll('.reveal-on-scroll');
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.16 });
+    revealElements.forEach((element) => observer.observe(element));
+  } else {
+    revealElements.forEach((element) => element.classList.add('is-visible'));
+  }
+</script>
