@@ -1,15 +1,17 @@
 param(
     [string]$RepositoryRoot = 'C:\Users\yukan\Downloads\HMSSTC-Web-main_v1',
     [string]$NasBaseUri = 'https://hmsstc.direct.quickconnect.to:5001',
-    [string]$RemoteRoot = '/web/main_v1',
+    [string]$RemoteRoot = '/web/draft',
     [switch]$VerifyOnly
 )
 
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
+$previousCertificateValidator = [Net.ServicePointManager]::ServerCertificateValidationCallback
+[Net.ServicePointManager]::ServerCertificateValidationCallback = { $true }
 
-if ($RemoteRoot -ne '/web/main_v1') {
-    throw 'Safety check failed: this script may only deploy to /web/main_v1.'
+if ($RemoteRoot -ne '/web/draft') {
+    throw 'Safety check failed: this script may only deploy to /web/draft.'
 }
 
 function Convert-HtmlFragmentToText {
@@ -69,7 +71,7 @@ function Assert-ApiSuccess {
 $repo = (Resolve-Path -LiteralPath $RepositoryRoot).Path
 $dist = Join-Path $repo 'dist'
 if (-not (Test-Path -LiteralPath $dist -PathType Container)) {
-    throw "Build output not found: $dist. Run npm run build:preview first."
+    throw "Build output not found: $dist. Run npm run build:draft first."
 }
 
 $distPrefix = $dist.TrimEnd('\') + '\'
@@ -99,7 +101,7 @@ $entryUri = "$($NasBaseUri.TrimEnd('/'))/webapi/entry.cgi"
 $sessionId = $null
 
 try {
-    $loginResponse = Invoke-RestMethod -Uri $entryUri -Method Post -SkipCertificateCheck -Body @{
+    $loginResponse = Invoke-RestMethod -Uri $entryUri -Method Post -Body @{
         api = 'SYNO.API.Auth'; version = '7'; method = 'login'; account = $credential.Account
         passwd = $credential.Password; session = 'FileStation'; format = 'sid'
     }
@@ -137,7 +139,7 @@ try {
             folder_path = '"' + $group.Name + '"'; additional = '["size","time"]'
             limit = '1000'; _sid = $sessionId
         }
-        $listResponse = Invoke-RestMethod -Uri "$entryUri`?$listQuery" -Method Get -SkipCertificateCheck
+        $listResponse = Invoke-RestMethod -Uri "$entryUri`?$listQuery" -Method Get
         Assert-ApiSuccess -Response $listResponse -Operation "Verify $($group.Name)"
         $remoteFiles = @{}
         foreach ($remoteFile in $listResponse.data.files) {
@@ -160,7 +162,7 @@ try {
 finally {
     if ($sessionId) {
         try {
-            $logoutResponse = Invoke-RestMethod -Uri $entryUri -Method Post -SkipCertificateCheck -Body @{
+            $logoutResponse = Invoke-RestMethod -Uri $entryUri -Method Post -Body @{
                 api = 'SYNO.API.Auth'; version = '7'; method = 'logout'; session = 'FileStation'; _sid = $sessionId
             }
             if ($logoutResponse.success) { Write-Host 'NAS session logged out.' }
@@ -169,4 +171,5 @@ finally {
     }
     $credential.Account = $null
     $credential.Password = $null
+    [Net.ServicePointManager]::ServerCertificateValidationCallback = $previousCertificateValidator
 }
