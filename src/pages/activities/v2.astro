@@ -1,0 +1,162 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import FloatingSatellites from "../../components/FloatingSatellites.astro";
+import { getCollection } from "astro:content";
+import { Image } from "astro:assets";
+
+const albumByActivity: Record<string, string> = {
+  "nasa-astronaut-visit": "2026-04-24-nasa-kjell-lindgren",
+  "arn-2025": "arn-meeting-photos",
+  "icgpsro-2025": "2025-10-28-icgpsro",
+  "ncku-space-forum-2024": "2024-12-01-ncku-space-forum",
+};
+
+const allActivities = await getCollection("activities");
+const allAlbums = await getCollection("gallery");
+const geminiAlbum = allAlbums.find((album) => album.id === "2026-05-03-gemini-pollux-party");
+const geminiPhotoCount = geminiAlbum
+  ? geminiAlbum.data.folders && geminiAlbum.data.folders.length > 0
+    ? geminiAlbum.data.folders.reduce((count, folder) => count + folder.photos.length, 0)
+    : geminiAlbum.data.photos.length
+  : 0;
+const activities = allActivities
+  .filter((entry) => !entry.id.endsWith(".en.md"))
+  .map((entry) => {
+    const enId = entry.id.replace(".md", ".en.md");
+    const translatedEntry = allActivities.find((candidate) => candidate.id === enId);
+    const albumId = albumByActivity[entry.slug];
+    const album = albumId ? allAlbums.find((candidate) => candidate.id === albumId) : undefined;
+    const photoCount = album
+      ? album.data.folders && album.data.folders.length > 0
+        ? album.data.folders.reduce((count, folder) => count + folder.photos.length, 0)
+        : album.data.photos.length
+      : 0;
+    return { ...entry, translatedEntry, album, photoCount };
+  })
+  .sort(
+    (a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime(),
+  );
+---
+
+<BaseLayout
+  title="活動花絮提案 v2 | 夏漢民太空科技中心"
+  titleEn="Activities Proposal v2 | HMSSTC"
+>
+  <div class="pt-36 pb-24 bg-white min-h-screen relative overflow-hidden">
+    <FloatingSatellites id="activities-v2" />
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <header class="mb-16">
+        <p class="text-xs font-bold tracking-[0.2em] text-tech-blue mb-3">ACTIVITIES</p>
+        <h1 class="text-3xl md:text-4xl font-heading font-bold text-gray-900 mb-4">
+          <span data-lang-content="zh-TW">活動花絮</span>
+          <span data-lang-content="en" style="display:none">Activities</span>
+        </h1>
+        <p class="text-gray-500 text-lg">
+          <span data-lang-content="zh-TW">活動報導與照片整合呈現，從同一張卡片直接進入相關相簿</span>
+          <span data-lang-content="en" style="display:none">Reports and related photos, connected in one card.</span>
+        </p>
+      </header>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {geminiAlbum && (
+          <article class="activity-card album-only-card group relative bg-white rounded-lg overflow-hidden shadow-card transition-all duration-300 card-hover border border-gray-100">
+            <div class="mission-number text-gray-200">01</div>
+            <a href={`/gallery/${geminiAlbum.id}`} class="relative h-52 overflow-hidden block">
+              {geminiAlbum.data.cover ? (
+                <img src={geminiAlbum.data.cover} alt={geminiAlbum.data.title} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" />
+              ) : (
+                <div class="w-full h-full bg-gradient-to-br from-tech-blue to-tech-blue-light"></div>
+              )}
+              <span class="album-only-badge">
+                <span data-lang-content="zh-TW">相簿專題</span>
+                <span data-lang-content="en" style="display:none">Photo feature</span>
+              </span>
+            </a>
+            <div class="p-6 pt-8 flex flex-col flex-1">
+              <h2 class="text-lg font-heading font-bold text-gray-900 mb-2 line-clamp-2 group-hover:text-tech-blue transition-colors" data-lang-content="zh-TW">{geminiAlbum.data.title}</h2>
+              <h2 class="text-lg font-heading font-bold text-gray-900 mb-2 line-clamp-2 group-hover:text-tech-blue transition-colors" data-lang-content="en" style="display:none">{geminiAlbum.data.titleEn ?? geminiAlbum.data.title}</h2>
+              <p class="text-sm text-gray-500 mb-3"><span data-i18n="gallery.datePrefix">發布時間</span>{" "}{geminiAlbum.data.date}</p>
+              <p class="text-gray-600 text-sm line-clamp-3 mb-5" data-lang-content="zh-TW">{geminiAlbum.data.description}</p>
+              <p class="text-gray-600 text-sm line-clamp-3 mb-5" data-lang-content="en" style="display:none">{geminiAlbum.data.descriptionEn ?? geminiAlbum.data.description}</p>
+              <div class="card-actions mt-auto justify-end">
+                <a href={`/gallery/${geminiAlbum.id}`} class="photo-action album-only-action" aria-label={`瀏覽相簿，共 ${geminiPhotoCount} 張照片`}>
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Z" />
+                  </svg>
+                  <span class="photo-label">
+                    <strong data-lang-content="zh-TW">瀏覽相簿</strong>
+                    <strong data-lang-content="en" style="display:none">View album</strong>
+                    <small>{geminiPhotoCount} <span data-lang-content="zh-TW">張照片</span><span data-lang-content="en" style="display:none">photos</span></small>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </article>
+        )}
+        {activities.map((item, index) => (
+          <article class="activity-card group relative bg-white rounded-lg overflow-hidden shadow-card transition-all duration-300 card-hover border border-gray-100">
+            <div class="mission-number text-gray-200">{String(index + 2).padStart(2, "0")}</div>
+            <div class="relative h-52 overflow-hidden">
+              {item.data.image &&
+                (typeof item.data.image === "string" ? (
+                  <img src={item.data.image} alt={item.data.title} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" />
+                ) : (
+                  <Image src={item.data.image} alt={item.data.title} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" />
+                ))}
+            </div>
+
+            <div class="p-6 pt-8 flex flex-col flex-1">
+              <h2 class="text-lg font-heading font-bold text-gray-900 mb-2 line-clamp-2 group-hover:text-tech-blue transition-colors" data-lang-content="zh-TW">{item.data.title}</h2>
+              <h2 class="text-lg font-heading font-bold text-gray-900 mb-2 line-clamp-2 group-hover:text-tech-blue transition-colors" data-lang-content="en" style="display:none">{item.translatedEntry?.data.title ?? item.data.title}</h2>
+              <p class="text-sm text-gray-500 mb-3">
+                <span data-i18n="activitiesPage.datePrefix">公告時間</span>{" "}
+                <span data-lang-content="zh-TW">{item.data.date}</span>
+                <span data-lang-content="en" style="display:none">{item.translatedEntry?.data.date ?? item.data.date}</span>
+              </p>
+              <p class="text-gray-600 text-sm line-clamp-3 mb-5" data-lang-content="zh-TW">{item.data.excerpt}</p>
+              <p class="text-gray-600 text-sm line-clamp-3 mb-5" data-lang-content="en" style="display:none">{item.translatedEntry?.data.excerpt ?? item.data.excerpt}</p>
+
+              <div class="card-actions mt-auto">
+                <a href={`/activities/${item.slug}`} class="read-more">
+                  <span data-i18n="activitiesPage.readMore">了解更多</span><span aria-hidden="true">→</span>
+                </a>
+                {item.album && item.photoCount > 0 && (
+                  <a href={`/gallery/${item.album.id}`} class="photo-action" aria-label={`活動照片，共 ${item.photoCount} 張`}>
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Z" />
+                    </svg>
+                    <span class="photo-label">
+                      <strong data-lang-content="zh-TW">活動照片</strong>
+                      <strong data-lang-content="en" style="display:none">Photos</strong>
+                      <small>{item.photoCount} <span data-lang-content="zh-TW">張</span><span data-lang-content="en" style="display:none">photos</span></small>
+                    </span>
+                  </a>
+                )}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .activity-card { display:flex; flex-direction:column; min-height:100%; }
+  .album-only-card { border-color:#dbeafe; }
+  .album-only-badge { position:absolute; top:14px; right:14px; padding:6px 10px; border:1px solid rgba(255,255,255,.35); border-radius:999px; background:rgba(5,13,26,.72); color:white; font-size:.7rem; font-weight:700; letter-spacing:.08em; backdrop-filter:blur(8px); }
+  .card-actions { display:flex; align-items:center; justify-content:space-between; gap:14px; min-height:48px; }
+  .read-more { display:inline-flex; align-items:center; gap:8px; color:#1d4ed8; font-size:.9rem; font-weight:600; white-space:nowrap; transition:gap .25s ease; }
+  .read-more:hover { gap:12px; }
+  .photo-action { display:inline-flex; align-items:center; gap:9px; min-width:128px; padding:9px 12px; border:1px solid #bfdbfe; border-radius:7px; background:#eff6ff; color:#1e40af; box-shadow:0 4px 12px rgba(30,64,175,.08); transition:transform .2s ease,background .2s ease,border-color .2s ease,box-shadow .2s ease; }
+  .photo-action:hover { transform:translateY(-2px); background:#dbeafe; border-color:#93c5fd; box-shadow:0 7px 18px rgba(30,64,175,.15); }
+  .album-only-action { min-width:144px; }
+  .photo-action svg { width:20px; height:20px; flex:0 0 auto; }
+  .photo-label { display:flex; flex-direction:column; line-height:1.15; }
+  .photo-label strong { font-size:.78rem; font-weight:800; white-space:nowrap; }
+  .photo-label small { margin-top:3px; font-size:.68rem; color:#64748b; white-space:nowrap; }
+  @media (max-width:420px) {
+    .card-actions { align-items:stretch; flex-direction:column; }
+    .photo-action { justify-content:center; width:100%; }
+  }
+</style>

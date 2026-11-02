@@ -99,6 +99,7 @@ const selectorPage = `<!doctype html>
   <p>&#x8ACB;&#x9078;&#x64C7;&#x8981;&#x6AA2;&#x8996;&#x7684;&#x9801;&#x9762;&#x8207;&#x7248;&#x672C;&#x3002;&#x6BCF;&#x500B;&#x7248;&#x672C;&#x7DB2;&#x5740;&#x90FD;&#x6703;&#x4FDD;&#x7559;&#xFF0C;&#x65B9;&#x4FBF;&#x4E3B;&#x4EFB;&#x8207;&#x8FA6;&#x516C;&#x5BA4;&#x540C;&#x4EC1;&#x6BD4;&#x8F03;&#x3002;</p>
   <section class="grid">
     <a class="card" href="/draft/home/v1/"><span class="tag">v1</span><h2>&#x9996;&#x9801;&#x63D0;&#x6848;</h2><p>&#x4F9D;&#x64DA;&#x6703;&#x8B70;&#x65B9;&#x5411;&#x8A2D;&#x8A08;&#x7684;&#x4F01;&#x696D;&#x5F62;&#x8C61;&#x9996;&#x9801;&#xFF0C;&#x6574;&#x5408;&#x4E09;&#x9805;&#x6838;&#x5FC3;&#x80FD;&#x529B;&#x3002;</p><span class="path">/draft/home/v1/</span></a>
+    <a class="card" href="/draft/activities/v2/"><span class="tag">v2</span><h2>&#x6D3B;&#x52D5;&#x9801;&#x63D0;&#x6848;</h2><p>&#x5728;&#x6D3B;&#x52D5;&#x5831;&#x5C0E;&#x5361;&#x7247;&#x4E2D;&#x76F4;&#x63A5;&#x6574;&#x5408;&#x5C0D;&#x61C9;&#x7684;&#x6D3B;&#x52D5;&#x7167;&#x7247;&#x5165;&#x53E3;&#x3002;</p><span class="path">/draft/activities/v2/</span></a>
   </section>
   <footer>&#x6B64;&#x5340;&#x70BA;&#x8349;&#x7A3F;&#xFF0C;&#x4E0D;&#x5F71;&#x97FF;&#x6B63;&#x5F0F;&#x7DB2;&#x7AD9;&#x3002;</footer>
 </main></body>
